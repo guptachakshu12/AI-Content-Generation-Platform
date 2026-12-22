@@ -13,8 +13,11 @@ def generate_with_gemini(prompt):
     )
 
     response = client.models.generate_content(
-        model="gemini-3.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=prompt
     )
+
+    if not response.text:
+        raise Exception("Gemini returned an empty response.")
 
     return response.text
