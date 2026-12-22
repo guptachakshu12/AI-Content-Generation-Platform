@@ -1,20 +1,25 @@
 
+from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 
 from .views import ContentPieceViewSet, ContentVersionViewSet
 
+
 router = DefaultRouter()
 
 router.register(
-    r'content',
+    "content",
     ContentPieceViewSet,
-    basename='content'
+    basename="content"
 )
 
 router.register(
-    r'versions',
+    "versions",
     ContentVersionViewSet,
-    basename='content-version'
+    basename="versions"
 )
 
-urlpatterns = router.urls
+
+urlpatterns = [
+    path("", include(router.urls)),
+]

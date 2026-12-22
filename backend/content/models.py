@@ -4,7 +4,6 @@ from django.contrib.auth.models import User
 from projects.models import Project
 from brand_voices.models import BrandVoice
 
-
 class ContentPiece(models.Model):
 
     CONTENT_TYPES = [
