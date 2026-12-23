@@ -1,0 +1,128 @@
+
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Sparkles, Mail, Lock } from "lucide-react";
+import toast from "react-hot-toast";
+import api from "../services/api";
+import { useAuth } from "../context/AuthContext";
+
+function Login() {
+  const navigate = useNavigate();
+  const { login } = useAuth();
+
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      const response = await api.post("auth/login/", {
+        username,
+        password,
+      });
+
+      const { token, user } = response.data;
+
+      login(token, {
+        id: user.id,
+        username: user.username,
+        email: user.email,
+      });
+
+      toast.success("Login successful!");
+      navigate("/");
+    } catch (error: any) {
+      const message =
+        error.response?.data?.detail ||
+        error.response?.data?.message ||
+        "Invalid username or password.";
+
+      toast.error(message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-[#10121b] px-4 py-10">
+      <div className="w-full max-w-md rounded-2xl border border-[#292d3d] bg-[#191c28] p-8 shadow-2xl">
+        <div className="mb-8 text-center">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#b5a8ff]">
+            <Sparkles className="h-7 w-7 text-[#10121b]" />
+          </div>
+
+          <h1 className="text-2xl font-bold text-white">
+            Welcome Back
+          </h1>
+
+          <p className="mt-2 text-sm text-gray-400">
+            Sign in to your AI Content Studio
+          </p>
+        </div>
+
+        <form onSubmit={handleLogin} className="space-y-5">
+          <div>
+            <label className="mb-2 block text-sm text-gray-300">
+              Username
+            </label>
+
+            <div className="flex items-center gap-3 rounded-xl border border-[#303447] bg-[#222635] px-4">
+              <Mail className="h-4 w-4 text-gray-500" />
+
+              <input
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="Enter your username"
+                required
+                className="w-full bg-transparent py-3 text-sm text-white outline-none placeholder:text-gray-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm text-gray-300">
+              Password
+            </label>
+
+            <div className="flex items-center gap-3 rounded-xl border border-[#303447] bg-[#222635] px-4">
+              <Lock className="h-4 w-4 text-gray-500" />
+
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                required
+                className="w-full bg-transparent py-3 text-sm text-white outline-none placeholder:text-gray-500"
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-xl bg-[#b5a8ff] py-3 text-sm font-bold text-[#10121b] transition hover:bg-[#c7bdff] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {loading ? "Signing in..." : "Sign In"}
+          </button>
+        </form>
+
+        <p className="mt-6 text-center text-sm text-gray-400">
+          Don't have an account?{" "}
+          <Link
+            to="/register"
+            className="font-semibold text-[#b5a8ff] hover:underline"
+          >
+            Create account
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export default Login;
