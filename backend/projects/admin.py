@@ -7,3 +7,6 @@ class ProjectAdmin(admin.ModelAdmin):
     list_display = ('id', 'name', 'user', 'created_at')
     search_fields = ('name', 'description')
     list_filter = ('created_at',)
+
+
+
