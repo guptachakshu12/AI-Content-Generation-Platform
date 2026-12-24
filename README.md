@@ -19,40 +19,22 @@ Whether you want to write a blog, create social media posts, generate marketing 
 Explore the interface and see how the AI Content Generation Platform brings different content creation capabilities together in one workspace.
 
 **Login Page**
-
-Add your login screenshot here.
+<img width="1917" height="916" alt="Screenshot 2026-12-24 184306" src="https://github.com/user-attachments/assets/e6a5ad4d-dce2-4c12-b0da-01616b88d4fe" />
 
 **Dashboard**
-
-Add your dashboard screenshot here.
+<img width="872" height="841" alt="Screenshot 2026-12-24 184644" src="https://github.com/user-attachments/assets/5d5667fc-c9db-4ea9-b7c8-2abebe8513f4" />
 
 **Projects**
-
-Add your projects screenshot here.
+<img width="1917" height="917" alt="Screenshot 2026-12-24 184802" src="https://github.com/user-attachments/assets/ed5c8a70-5c5b-4527-aed9-1103c2c1ac46" />
 
 **AI Content Generator**
-
-Add your AI generator screenshot here.
+<img width="1917" height="930" alt="Screenshot 2026-12-24 184851" src="https://github.com/user-attachments/assets/7289087a-5cb2-478b-8a00-214f9773d48a" />
 
 **Content Library**
-
-Add your content library screenshot here.
+<img width="1917" height="926" alt="Screenshot 2026-12-24 184932" src="https://github.com/user-attachments/assets/a7fa8ba4-2a3d-4d80-bec6-87353f2b92f3" />
 
 **Brand Voices**
-
-Add your brand voices screenshot here.
-
-**Content Editor**
-
-Add your content editor screenshot here.
-
-**Content Repurposing**
-
-Add your repurpose screenshot here.
-
-**SEO Analyzer**
-
-Add your SEO analyzer screenshot here.
+<img width="1917" height="923" alt="Screenshot 2026-12-24 185019" src="https://github.com/user-attachments/assets/4ccfd0b3-9d9d-497e-bf88-73b52ea1797b" />
 
 ## ✨ Key Features
 
