@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Bell, Search, Plus } from "lucide-react";
+import { Search, Plus } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 const pageTitles: Record<string, { title: string; description: string }> = {

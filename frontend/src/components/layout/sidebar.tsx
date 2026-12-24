@@ -11,7 +11,6 @@ import {
   Repeat2,
   Languages,
   ChartNoAxesCombined,
-  Settings,
   ChevronLeft,
   ChevronRight,
   PenSquare,
