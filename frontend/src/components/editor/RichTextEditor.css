@@ -1,0 +1,158 @@
+
+.rich-editor {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.rich-editor-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-secondary);
+}
+
+.editor-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.editor-toolbar-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.editor-toolbar-button:hover:not(:disabled) {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.editor-toolbar-button.active {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.editor-toolbar-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.editor-toolbar-divider {
+  width: 1px;
+  height: 23px;
+  background: var(--border);
+  margin: 0 3px;
+}
+
+.rich-editor-body {
+  min-height: 350px;
+  padding: 24px;
+}
+
+.rich-editor-content {
+  min-height: 300px;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.rich-editor-content p {
+  margin: 0 0 14px;
+}
+
+.rich-editor-content h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 22px 0 12px;
+}
+
+.rich-editor-content h2 {
+  font-size: 23px;
+  font-weight: 650;
+  margin: 20px 0 10px;
+}
+
+.rich-editor-content h3 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 18px 0 8px;
+}
+
+.rich-editor-content ul,
+.rich-editor-content ol {
+  padding-left: 26px;
+  margin: 12px 0;
+}
+
+.rich-editor-content li {
+  margin: 5px 0;
+}
+
+.rich-editor-content blockquote {
+  border-left: 3px solid var(--primary);
+  padding-left: 16px;
+  margin: 16px 0;
+  color: var(--text-secondary);
+}
+
+.rich-editor-content hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 20px 0;
+}
+
+.rich-editor-content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--text-secondary);
+  opacity: 0.65;
+  pointer-events: none;
+  float: left;
+  height: 0;
+}
+
+.rich-editor-loading {
+  padding: 40px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.rich-editor-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .rich-editor-toolbar {
+    gap: 5px;
+    padding: 9px;
+  }
+
+  .editor-toolbar-button {
+    width: 31px;
+    height: 31px;
+  }
+
+  .rich-editor-body {
+    padding: 16px;
+  }
+}
