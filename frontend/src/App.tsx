@@ -12,6 +12,11 @@ import Register from "./pages/Registration";
 import Projects from "./pages/Projects";
 import BrandVoices from "./pages/BrandVoices";
 import Generator from "./pages/Generator";
+import Content from "./pages/Content";
+import Rewrite from "./pages/Rewrite";
+import Repurpose from "./pages/Repurpose";
+import SEO from "./pages/SEO";
+import Translation from "./pages/Translation";
 import PlaceholderPage from "./pages/PlaceholderPage";
 
 function App() {
@@ -59,10 +64,7 @@ function App() {
             path="/content"
             element={
               <AppLayout>
-                <PlaceholderPage
-                  title="Content Library"
-                  description="View, edit and manage your generated content."
-                />
+                <Content/>
               </AppLayout>
             }
           />
@@ -80,10 +82,7 @@ function App() {
             path="/rewrite"
             element={
               <AppLayout>
-                <PlaceholderPage
-                  title="Rewrite Content"
-                  description="Improve your content with AI rewriting tools."
-                />
+                <Rewrite/>
               </AppLayout>
             }
           />
@@ -92,10 +91,7 @@ function App() {
             path="/repurpose"
             element={
               <AppLayout>
-                <PlaceholderPage
-                  title="Repurpose Content"
-                  description="Transform existing content into other formats."
-                />
+                <Repurpose/>
               </AppLayout>
             }
           />
@@ -104,10 +100,7 @@ function App() {
             path="/translate"
             element={
               <AppLayout>
-                <PlaceholderPage
-                  title="Translate Content"
-                  description="Translate your content into different languages."
-                />
+                <Translation/>
               </AppLayout>
             }
           />
@@ -116,10 +109,7 @@ function App() {
             path="/seo"
             element={
               <AppLayout>
-                <PlaceholderPage
-                  title="SEO Analyzer"
-                  description="Analyze keywords, readability and SEO performance."
-                />
+                <SEO/>
               </AppLayout>
             }
           />
