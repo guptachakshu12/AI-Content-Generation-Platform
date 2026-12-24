@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   Mic2,
@@ -146,9 +145,10 @@ function BrandVoices() {
     }
   };
 
-  const filteredVoices = brandVoices.filter((voice) => {
-    const query = searchTerm.trim().toLowerCase();
+  const query = searchTerm.trim().toLowerCase();
+  const isSearching = query.length > 0;
 
+  const filteredVoices = brandVoices.filter((voice) => {
     return (
       voice.name.toLowerCase().includes(query) ||
       voice.description.toLowerCase().includes(query) ||
@@ -156,84 +156,84 @@ function BrandVoices() {
     );
   });
 
+  const profileCountLabel = `${filteredVoices.length} ${
+    filteredVoices.length === 1 ? "profile" : "profiles"
+  }`;
+
+  const showTopCreateButton = !showForm && brandVoices.length > 0;
+
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
-      {/* Page Header */}
-      <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <p className="text-[11px] font-bold uppercase tracking-[1.5px] text-[#8B72D8]">
-            Workspace
-          </p>
-
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#25243A] md:text-[26px]">
-            Brand Voices
-          </h1>
-
-          <p className="mt-1 text-sm text-[#85899A]">
-            Define your brand's personality, tone and writing style.
-          </p>
-        </div>
-
-        <button
-          onClick={() => {
-            resetForm();
-            setShowForm(true);
-          }}
-          className="inline-flex w-fit items-center gap-2 rounded-xl bg-[#7049D8] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#5E38C5]"
+      {/* Statistics + Primary Action */}
+      <section className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          className={`grid flex-1 grid-cols-1 gap-4 ${
+            isSearching ? "sm:grid-cols-2" : "sm:max-w-sm"
+          }`}
         >
-          <Plus size={17} />
-          Create Brand Voice
-        </button>
-      </section>
-
-      {/* Statistics */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-[#E8EAF0] bg-white p-5 shadow-[0_2px_10px_rgba(30,30,60,0.025)]">
-          <div className="flex items-center justify-between">
-            <p className="text-sm font-medium text-[#777D90]">
-              Total Brand Voices
-            </p>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
-              <Mic2 size={19} />
+          <div className="studio-card p-5">
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-medium text-text-secondary">
+                Total Brand Voices
+              </p>
+              <div className="flex h-10 w-10 items-center justify-center rounded-control bg-orange-50 text-orange-600">
+                <Mic2 size={19} />
+              </div>
             </div>
+            <h2 className="tabular-nums-lining mt-3 text-2xl font-bold text-text-primary">
+              {brandVoices.length}
+            </h2>
+            <p className="mt-1 text-xs text-text-muted">
+              Saved brand profiles
+            </p>
           </div>
-          <h2 className="mt-3 text-2xl font-bold text-[#25243A]">
-            {brandVoices.length}
-          </h2>
-          <p className="mt-1 text-xs text-[#9297A8]">
-            Saved brand profiles
-          </p>
+
+          {isSearching && (
+            <div className="studio-card p-5">
+              <div className="flex items-center justify-between">
+                <p className="text-sm font-medium text-text-secondary">
+                  Matching Results
+                </p>
+                <div className="flex h-10 w-10 items-center justify-center rounded-control bg-primary-light text-primary">
+                  <Search size={19} />
+                </div>
+              </div>
+              <h2 className="tabular-nums-lining mt-3 text-2xl font-bold text-text-primary">
+                {filteredVoices.length}
+              </h2>
+              <p className="mt-1 text-xs text-text-muted">
+                Matching &ldquo;{searchTerm.trim()}&rdquo;
+              </p>
+            </div>
+          )}
         </div>
 
-        <div className="rounded-2xl border border-[#E8EAF0] bg-white p-5 shadow-[0_2px_10px_rgba(30,30,60,0.025)]">
-          <div className="flex items-center justify-between">
-            <p className="text-sm font-medium text-[#777D90]">
-              Matching Results
-            </p>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
-              <Search size={19} />
-            </div>
-          </div>
-          <h2 className="mt-3 text-2xl font-bold text-[#25243A]">
-            {filteredVoices.length}
-          </h2>
-          <p className="mt-1 text-xs text-[#9297A8]">
-            Profiles matching your search
-          </p>
-        </div>
+        {showTopCreateButton && (
+          <button
+            type="button"
+            onClick={() => {
+              resetForm();
+              setShowForm(true);
+            }}
+            className="inline-flex w-fit shrink-0 items-center gap-2 self-start rounded-control border border-[#DDD4F7] bg-primary-light/40 px-5 py-3 text-sm font-semibold text-primary shadow-sm transition hover:bg-primary-light sm:self-center"
+          >
+            <Plus size={17} />
+            Create Brand Voice
+          </button>
+        )}
       </section>
 
       {/* Create / Edit Form */}
       {showForm && (
-        <section className="rounded-2xl border border-[#E4DDF8] bg-white p-5 shadow-[0_2px_10px_rgba(30,30,60,0.025)] md:p-6">
+        <section className="studio-card border-[#E4DDF8] p-5 md:p-6">
           <div className="mb-5 flex items-center justify-between">
             <div>
-              <h2 className="text-base font-bold text-[#25243A]">
+              <h2 className="text-base font-bold text-text-primary">
                 {editingId !== null
                   ? "Edit Brand Voice"
                   : "Create Brand Voice"}
               </h2>
-              <p className="mt-1 text-xs text-[#9297A8]">
+              <p className="mt-1 text-xs text-text-muted">
                 Configure how your AI-generated content should sound.
               </p>
             </div>
@@ -242,7 +242,7 @@ function BrandVoices() {
               type="button"
               onClick={resetForm}
               aria-label="Close form"
-              className="rounded-lg p-2 text-[#9297A8] transition hover:bg-[#F5F3FA] hover:text-[#7049D8]"
+              className="rounded-lg p-2 text-text-muted transition hover:bg-primary-light hover:text-primary"
             >
               <X size={19} />
             </button>
@@ -260,7 +260,7 @@ function BrandVoices() {
                   placeholder="e.g. Modern Tech Brand"
                   required
                   maxLength={100}
-                  className="w-full rounded-xl border border-[#E8EAF0] bg-[#FAFAFD] px-4 py-3 text-sm text-[#343349] outline-none placeholder:text-[#A0A4B2] focus:border-[#9B83E5] focus:ring-2 focus:ring-[#F0EBFF]"
+                  className="w-full rounded-control border border-border bg-[#FAFAFD] px-4 py-3 text-sm text-text-primary outline-none placeholder:text-text-muted focus:border-[#9B83E5] focus:ring-2 focus:ring-primary-light"
                 />
               </div>
 
@@ -271,7 +271,7 @@ function BrandVoices() {
                 <select
                   value={tone}
                   onChange={(event) => setTone(event.target.value)}
-                  className="w-full rounded-xl border border-[#E8EAF0] bg-[#FAFAFD] px-4 py-3 text-sm text-[#343349] outline-none focus:border-[#9B83E5] focus:ring-2 focus:ring-[#F0EBFF]"
+                  className="w-full rounded-control border border-border bg-[#FAFAFD] px-4 py-3 text-sm text-text-primary outline-none focus:border-[#9B83E5] focus:ring-2 focus:ring-primary-light"
                 >
                   {toneOptions.map((option) => (
                     <option key={option} value={option}>
@@ -291,7 +291,7 @@ function BrandVoices() {
                 onChange={(event) => setDescription(event.target.value)}
                 placeholder="Describe your brand and its communication style..."
                 rows={2}
-                className="w-full resize-y rounded-xl border border-[#E8EAF0] bg-[#FAFAFD] px-4 py-3 text-sm text-[#343349] outline-none placeholder:text-[#A0A4B2] focus:border-[#9B83E5] focus:ring-2 focus:ring-[#F0EBFF]"
+                className="w-full resize-y rounded-control border border-border bg-[#FAFAFD] px-4 py-3 text-sm text-text-primary outline-none placeholder:text-text-muted focus:border-[#9B83E5] focus:ring-2 focus:ring-primary-light"
               />
             </div>
 
@@ -304,7 +304,7 @@ function BrandVoices() {
                 onChange={(event) => setPersonality(event.target.value)}
                 placeholder="e.g. Innovative, trustworthy, approachable and customer-focused..."
                 rows={3}
-                className="w-full resize-y rounded-xl border border-[#E8EAF0] bg-[#FAFAFD] px-4 py-3 text-sm text-[#343349] outline-none placeholder:text-[#A0A4B2] focus:border-[#9B83E5] focus:ring-2 focus:ring-[#F0EBFF]"
+                className="w-full resize-y rounded-control border border-border bg-[#FAFAFD] px-4 py-3 text-sm text-text-primary outline-none placeholder:text-text-muted focus:border-[#9B83E5] focus:ring-2 focus:ring-primary-light"
               />
             </div>
 
@@ -317,7 +317,7 @@ function BrandVoices() {
                 onChange={(event) => setWritingGuidelines(event.target.value)}
                 placeholder="e.g. Use short sentences, avoid jargon, focus on customer benefits..."
                 rows={4}
-                className="w-full resize-y rounded-xl border border-[#E8EAF0] bg-[#FAFAFD] px-4 py-3 text-sm text-[#343349] outline-none placeholder:text-[#A0A4B2] focus:border-[#9B83E5] focus:ring-2 focus:ring-[#F0EBFF]"
+                className="w-full resize-y rounded-control border border-border bg-[#FAFAFD] px-4 py-3 text-sm text-text-primary outline-none placeholder:text-text-muted focus:border-[#9B83E5] focus:ring-2 focus:ring-primary-light"
               />
             </div>
 
@@ -325,7 +325,7 @@ function BrandVoices() {
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-xl bg-[#7049D8] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#5E38C5] disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-control bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {saving
                   ? "Saving..."
@@ -338,7 +338,7 @@ function BrandVoices() {
                 type="button"
                 onClick={resetForm}
                 disabled={saving}
-                className="rounded-xl border border-[#E8EAF0] bg-white px-5 py-2.5 text-sm font-semibold text-[#777D90] transition hover:bg-[#F8F8FC]"
+                className="rounded-control border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-text-secondary transition hover:bg-surface-secondary"
               >
                 Cancel
               </button>
@@ -348,26 +348,34 @@ function BrandVoices() {
       )}
 
       {/* Search */}
-      <section className="rounded-2xl border border-[#E8EAF0] bg-white p-4 shadow-[0_2px_10px_rgba(30,30,60,0.025)]">
-        <div className="flex items-center gap-3 rounded-xl border border-[#E8EAF0] bg-[#FAFAFD] px-3.5 py-3">
-          <Search size={17} className="shrink-0 text-[#9297A8]" />
-          <input
-            value={searchTerm}
-            onChange={(event) => setSearchTerm(event.target.value)}
-            placeholder="Search brand voices..."
-            className="w-full bg-transparent text-sm text-[#343349] outline-none placeholder:text-[#A0A4B2]"
-          />
-          {searchTerm && (
-            <button
-              onClick={() => setSearchTerm("")}
-              aria-label="Clear search"
-              className="text-[#9297A8] hover:text-[#7049D8]"
-            >
-              <X size={16} />
-            </button>
-          )}
-        </div>
-      </section>
+      {brandVoices.length > 0 && (
+        <section className="studio-card p-3.5">
+          <div className="flex items-center gap-3 rounded-control border border-border bg-[#FAFAFD] px-3.5 py-2.5">
+            <Search size={17} className="shrink-0 text-text-muted" />
+            <input
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
+              placeholder="Search brand voices..."
+              className="w-full bg-transparent text-sm text-text-primary outline-none placeholder:text-text-muted"
+            />
+            {searchTerm ? (
+              <button
+                type="button"
+                onClick={() => setSearchTerm("")}
+                aria-label="Clear search"
+                className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-text-muted transition hover:bg-primary-light hover:text-primary"
+              >
+                <X size={14} />
+                Clear
+              </button>
+            ) : (
+              <span className="tabular-nums-lining hidden shrink-0 rounded-md border border-border-subtle bg-surface px-2.5 py-1 text-[11px] font-medium text-text-muted sm:inline-flex">
+                {profileCountLabel}
+              </span>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Loading / Error / Empty / Cards */}
       {loading ? (
@@ -375,44 +383,46 @@ function BrandVoices() {
           {Array.from({ length: 3 }).map((_, index) => (
             <div
               key={index}
-              className="h-64 animate-pulse rounded-2xl border border-[#E8EAF0] bg-white"
+              className="h-64 animate-pulse rounded-card border border-border bg-surface"
             />
           ))}
         </div>
       ) : error ? (
-        <div className="rounded-2xl border border-red-100 bg-white p-10 text-center">
-          <p className="font-semibold text-[#343349]">
+        <div className="studio-card border-red-100 p-10 text-center">
+          <p className="font-semibold text-text-primary">
             Couldn't load brand voices
           </p>
-          <p className="mt-2 text-sm text-[#9297A8]">{error}</p>
+          <p className="mt-2 text-sm text-text-muted">{error}</p>
           <button
+            type="button"
             onClick={fetchBrandVoices}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#7049D8] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#5E38C5]"
+            className="mt-5 inline-flex items-center gap-2 rounded-control bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover"
           >
             <RefreshCw size={15} />
             Try Again
           </button>
         </div>
       ) : filteredVoices.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#DDD4F7] bg-white px-5 py-16 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F0EBFF] text-[#7049D8]">
-            {searchTerm ? <Search size={28} /> : <Mic2 size={30} />}
+        <div className="rounded-card border border-dashed border-[#DDD4F7] bg-surface px-5 py-16 text-center">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-card bg-primary-light text-primary">
+            {isSearching ? <Search size={28} /> : <Mic2 size={30} />}
           </div>
 
-          <h2 className="mt-5 text-lg font-bold text-[#343349]">
-            {searchTerm ? "No matching brand voices" : "No brand voices yet"}
+          <h2 className="mt-5 text-lg font-bold text-text-primary">
+            {isSearching ? "No matching brand voices" : "No brand voices yet"}
           </h2>
 
-          <p className="mx-auto mt-2 max-w-md text-sm text-[#9297A8]">
-            {searchTerm
+          <p className="mx-auto mt-2 max-w-md text-sm text-text-muted">
+            {isSearching
               ? "Try a different search term."
               : "Create a brand voice to give your AI-generated content a consistent personality and writing style."}
           </p>
 
-          {!searchTerm && (
+          {!isSearching && !showForm && (
             <button
+              type="button"
               onClick={() => setShowForm(true)}
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#7049D8] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#5E38C5]"
+              className="mt-6 inline-flex items-center gap-2 rounded-control bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover"
             >
               <Plus size={16} />
               Create Your First Brand Voice
@@ -423,16 +433,16 @@ function BrandVoices() {
         <section>
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-base font-bold text-[#25243A]">
+              <h2 className="text-base font-bold text-text-primary">
                 Your Brand Voices
               </h2>
-              <p className="mt-1 text-xs text-[#9297A8]">
+              <p className="mt-1 text-xs text-text-muted">
                 Manage your saved writing profiles.
               </p>
             </div>
 
-            <span className="rounded-lg bg-[#F0EBFF] px-3 py-1.5 text-xs font-semibold text-[#7049D8]">
-              {filteredVoices.length} profiles
+            <span className="tabular-nums-lining rounded-lg bg-primary-light px-3 py-1.5 text-xs font-semibold text-primary">
+              {profileCountLabel}
             </span>
           </div>
 
@@ -440,29 +450,31 @@ function BrandVoices() {
             {filteredVoices.map((voice) => (
               <article
                 key={voice.id}
-                className="group rounded-2xl border border-[#E8EAF0] bg-white p-5 shadow-[0_2px_10px_rgba(30,30,60,0.025)] transition duration-200 hover:-translate-y-1 hover:border-[#DCD2F8] hover:shadow-[0_8px_24px_rgba(80,60,140,0.08)]"
+                className="studio-card-interactive group p-5 hover:-translate-y-0.5"
               >
                 <div className="mb-5 flex items-start justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-control bg-orange-50 text-orange-600">
                     <Mic2 size={21} />
                   </div>
 
                   <div className="flex gap-1.5">
                     <button
+                      type="button"
                       onClick={() => handleEdit(voice)}
                       title="Edit brand voice"
                       aria-label={`Edit ${voice.name}`}
-                      className="rounded-lg p-2 text-[#9297A8] transition hover:bg-[#F0EBFF] hover:text-[#7049D8]"
+                      className="rounded-lg p-2 text-text-muted transition hover:bg-primary-light hover:text-primary"
                     >
                       <Pencil size={16} />
                     </button>
 
                     <button
+                      type="button"
                       onClick={() => handleDelete(voice.id)}
                       title="Delete brand voice"
                       aria-label={`Delete ${voice.name}`}
                       disabled={deletingId === voice.id}
-                      className="rounded-lg p-2 text-[#9297A8] transition hover:bg-red-50 hover:text-red-500 disabled:opacity-50"
+                      className="rounded-lg p-2 text-text-muted transition hover:bg-red-50 hover:text-red-500 disabled:opacity-50"
                     >
                       {deletingId === voice.id ? (
                         <RefreshCw size={16} className="animate-spin" />
@@ -473,30 +485,30 @@ function BrandVoices() {
                   </div>
                 </div>
 
-                <h3 className="truncate text-base font-bold text-[#343349]">
+                <h3 className="truncate text-base font-bold text-text-primary">
                   {voice.name}
                 </h3>
 
-                <p className="mt-2 min-h-[48px] text-sm leading-6 text-[#85899A]">
+                <p className="mt-2 min-h-[48px] text-sm leading-6 text-text-secondary">
                   {voice.description || "No description provided."}
                 </p>
 
-                <div className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#F0EBFF] px-3 py-1.5 text-xs font-semibold capitalize text-[#7049D8]">
+                <div className="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary-light px-3 py-1.5 text-xs font-semibold capitalize text-primary">
                   <Sparkles size={13} />
                   {voice.tone}
                 </div>
 
-                <div className="mt-5 space-y-3 border-t border-[#F0F0F5] pt-4">
+                <div className="mt-5 space-y-3 border-t border-border-subtle pt-4">
                   <div className="flex items-start gap-2">
                     <UserRound
                       size={15}
-                      className="mt-0.5 shrink-0 text-[#9B83E5]"
+                      className="mt-0.5 shrink-0 text-primary"
                     />
                     <div>
-                      <p className="text-[11px] font-semibold text-[#55566C]">
+                      <p className="text-[11px] font-semibold text-text-secondary">
                         Personality
                       </p>
-                      <p className="mt-1 line-clamp-2 text-xs leading-5 text-[#9297A8]">
+                      <p className="mt-1 line-clamp-2 text-xs leading-5 text-text-muted">
                         {voice.personality || "Not specified"}
                       </p>
                     </div>
@@ -505,13 +517,13 @@ function BrandVoices() {
                   <div className="flex items-start gap-2">
                     <BookOpen
                       size={15}
-                      className="mt-0.5 shrink-0 text-[#9B83E5]"
+                      className="mt-0.5 shrink-0 text-primary"
                     />
                     <div>
-                      <p className="text-[11px] font-semibold text-[#55566C]">
+                      <p className="text-[11px] font-semibold text-text-secondary">
                         Writing Guidelines
                       </p>
-                      <p className="mt-1 line-clamp-2 text-xs leading-5 text-[#9297A8]">
+                      <p className="mt-1 line-clamp-2 text-xs leading-5 text-text-muted">
                         {voice.writing_guidelines || "Not specified"}
                       </p>
                     </div>
@@ -527,138 +539,3 @@ function BrandVoices() {
 }
 
 export default BrandVoices;
-             
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

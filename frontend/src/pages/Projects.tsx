@@ -151,15 +151,54 @@ function Projects() {
 
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
-      {/* Page Header */}
-      <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <p className="text-[11px] font-bold uppercase tracking-[1.5px] text-[#8B72D8]">
-            Workspace
-          </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-text-primary md:text-[26px]">
-            Projects
-          </h1>
+      {/* Project Statistics + Primary Action */}
+      <section className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          className={`grid flex-1 grid-cols-1 gap-4 ${
+            isSearching ? "sm:grid-cols-2" : "sm:max-w-sm"
+          }`}
+        >
+          <div className="studio-card p-5">
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-medium text-text-secondary">
+                Total Projects
+              </p>
+              <div className="flex h-10 w-10 items-center justify-center rounded-control bg-violet-50 text-violet-600">
+                <FolderKanban size={19} />
+              </div>
+            </div>
+
+            <h2 className="tabular-nums-lining mt-3 text-2xl font-bold text-text-primary">
+              {projects.length}
+            </h2>
+
+            <p className="mt-1 text-xs text-text-muted">
+              {projects.length === 1
+                ? "Project in your workspace"
+                : "Projects in your workspace"}
+            </p>
+          </div>
+
+          {isSearching && (
+            <div className="studio-card p-5">
+              <div className="flex items-center justify-between">
+                <p className="text-sm font-medium text-text-secondary">
+                  Matching Results
+                </p>
+                <div className="flex h-10 w-10 items-center justify-center rounded-control bg-blue-50 text-blue-600">
+                  <Search size={19} />
+                </div>
+              </div>
+
+              <h2 className="tabular-nums-lining mt-3 text-2xl font-bold text-text-primary">
+                {filteredProjects.length}
+              </h2>
+
+              <p className="mt-1 text-xs text-text-muted">
+                Matching &ldquo;{searchTerm.trim()}&rdquo;
+              </p>
+            </div>
+          )}
         </div>
 
         {showTopNewButton && (
@@ -168,60 +207,11 @@ function Projects() {
               resetForm();
               setShowForm(true);
             }}
-            className="inline-flex w-fit items-center gap-2 rounded-control border border-[#DDD4F7] bg-surface px-4 py-2.5 text-sm font-semibold text-primary transition hover:bg-primary-light"
+            className="inline-flex w-fit shrink-0 items-center gap-2 self-start rounded-control border border-[#DDD4F7] bg-primary-light/40 px-5 py-3 text-sm font-semibold text-primary shadow-sm transition hover:bg-primary-light sm:self-center"
           >
             <Plus size={17} />
             New Project
           </button>
-        )}
-      </section>
-
-      {/* Project Statistics */}
-      <section
-        className={`grid grid-cols-1 gap-4 ${
-          isSearching ? "sm:grid-cols-2" : "sm:max-w-sm"
-        }`}
-      >
-        <div className="studio-card p-5">
-          <div className="flex items-center justify-between">
-            <p className="text-sm font-medium text-text-secondary">
-              Total Projects
-            </p>
-            <div className="flex h-10 w-10 items-center justify-center rounded-control bg-violet-50 text-violet-600">
-              <FolderKanban size={19} />
-            </div>
-          </div>
-
-          <h2 className="tabular-nums-lining mt-3 text-2xl font-bold text-text-primary">
-            {projects.length}
-          </h2>
-
-          <p className="mt-1 text-xs text-text-muted">
-            {projects.length === 1
-              ? "Project in your workspace"
-              : "Projects in your workspace"}
-          </p>
-        </div>
-
-        {isSearching && (
-          <div className="studio-card p-5">
-            <div className="flex items-center justify-between">
-              <p className="text-sm font-medium text-text-secondary">
-                Matching Results
-              </p>
-              <div className="flex h-10 w-10 items-center justify-center rounded-control bg-blue-50 text-blue-600">
-                <Search size={19} />
-              </div>
-            </div>
-
-            <h2 className="tabular-nums-lining mt-3 text-2xl font-bold text-text-primary">
-              {filteredProjects.length}
-            </h2>
-
-            <p className="mt-1 text-xs text-text-muted">
-              Matching &ldquo;{searchTerm.trim()}&rdquo;
-            </p>
-          </div>
         )}
       </section>
 
@@ -317,14 +307,19 @@ function Projects() {
               className="w-full bg-transparent text-sm text-text-primary outline-none placeholder:text-text-muted"
             />
 
-            {searchTerm && (
+            {searchTerm ? (
               <button
                 onClick={() => setSearchTerm("")}
                 aria-label="Clear search"
-                className="text-text-muted hover:text-primary"
+                className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-text-muted transition hover:bg-primary-light hover:text-primary"
               >
-                <X size={16} />
+                <X size={14} />
+                Clear
               </button>
+            ) : (
+              <span className="tabular-nums-lining hidden shrink-0 rounded-md bg-surface px-2.5 py-1 text-[11px] font-medium text-text-muted border border-border-subtle sm:inline-flex">
+                {projectCountLabel}
+              </span>
             )}
           </div>
         </section>
