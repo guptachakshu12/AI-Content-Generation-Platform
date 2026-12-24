@@ -113,15 +113,6 @@ function Header() {
           </kbd>
         </form>
 
-        <button
-          type="button"
-          aria-label="Notifications"
-          className="relative rounded-control p-2.5 text-text-secondary transition hover:bg-primary-light hover:text-primary"
-        >
-          <Bell size={18} strokeWidth={1.8} />
-          <span className="absolute right-2.5 top-2.5 h-1.5 w-1.5 rounded-full bg-primary" />
-        </button>
-
         {!isOnGenerator && (
           <button
             type="button"

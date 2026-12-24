@@ -192,15 +192,6 @@ function Sidebar({ mobileOpen = false, onCloseMobile }: SidebarProps) {
 
       {/* Bottom section */}
       <div className="border-t border-border p-3">
-        <NavLink
-          to="/settings"
-          title={collapsed ? "Settings" : undefined}
-          onClick={onCloseMobile}
-          className={linkClass}
-        >
-          <Settings size={18} strokeWidth={1.8} className="shrink-0" />
-          {!collapsed && <span className="truncate">Settings</span>}
-        </NavLink>
 
         {/* Logged-in user */}
         <div
