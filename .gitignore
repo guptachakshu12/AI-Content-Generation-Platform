@@ -1,6 +1,7 @@
 # Environment variables
 .env
 .env.*
+!.env.example
 
 # Python
 venv/
@@ -13,3 +14,16 @@ staticfiles/
 
 # IDE
 .vscode/
+
+
+
+
+
+
+
+
+
+
+
+
+

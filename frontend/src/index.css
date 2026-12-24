@@ -240,3 +240,51 @@
   background: radial-gradient(circle, #c8e3ff 0%, rgba(200, 227, 255, 0) 70%);
   animation: studio-drift-b 26s ease-in-out infinite;
 }
+
+.rich-content-preview h1,
+.rich-content-preview h2,
+.rich-content-preview h3 {
+  color: var(--text-primary);
+  font-weight: 700;
+  margin: 18px 0 10px;
+}
+
+.rich-content-preview h1 {
+  font-size: 26px;
+}
+
+.rich-content-preview h2 {
+  font-size: 22px;
+}
+
+.rich-content-preview h3 {
+  font-size: 18px;
+}
+
+.rich-content-preview p {
+  margin-bottom: 14px;
+}
+
+.rich-content-preview ul,
+.rich-content-preview ol {
+  padding-left: 24px;
+  margin: 12px 0;
+}
+
+.rich-content-preview ul {
+  list-style: disc;
+}
+
+.rich-content-preview ol {
+  list-style: decimal;
+}
+
+.rich-content-preview blockquote {
+  border-left: 3px solid var(--primary);
+  padding-left: 14px;
+  margin: 16px 0;
+}
+
+.rich-content-preview strong {
+  font-weight: 700;
+}
